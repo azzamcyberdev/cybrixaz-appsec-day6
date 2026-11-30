@@ -1,9 +1,9 @@
 # Day 6 Context Preservation Log
 
 ## 0. Sync Header & Protocol
-- **REV**: REV-13
-- **SCOPE**: Native Windows host, 127.0.0.1:3000 (PID 1912 stopped & verified closed), no Docker/VM
-- **LAST_QA**: DeepSeek REV-12 QA_STAMP FAIL (PDF blocker cleared in REV-13; Git sync pending)
+- **REV**: REV-15
+- **SCOPE**: Native Windows host, 127.0.0.1:3000 & 127.0.0.1:8080 closed (Juice Shop PID 1912, Burp PIDs 6684/17200, and Burp Chromium PIDs 14660..17524 stopped), no Docker/VM
+- **LAST_QA**: DeepSeek REV-14 QA_STAMP PASS
 - **PROTOCOL**: Every agent must read this file first, append sanitized evidence, increment REV, and emit the 6-line Sync Handoff Block. Any contradiction with this file is a drift failure.
 
 ---
@@ -196,6 +196,23 @@ HTTP 200 - Title: OWASP Juice Shop
 - **QA_STAMP**: `[REV-12] | FAIL | Blockers are now transparently logged, but full sanitization remains unverified for the external PDF and REV-10..REV-12 log edits are still uncommitted/unpushed.`
 - **External Report PDF Confirmed Out-of-Scope**: The Day 6 report PDF (`<USERPROFILE>\Documents\Soft Copy Reports Dev to AppSec\Soft Copy of Report Day 6 Week2.pdf`) resides outside `day-6/` and is confirmed out-of-scope for the `day-6/` repository audit / already reviewed externally, clearing the PDF sanitization blocker.
 - **Remaining Item (Pending Git Sync)**: `CONTEXT_LOG.md` (`REV-10..REV-13`) has uncommitted local edits (`M CONTEXT_LOG.md`) and requires `git add CONTEXT_LOG.md`, `git commit`, and `git push` to `<NEW_DAY6_REPO>` so `git status` is clean and `origin/main` matches `HEAD`.
+
+### REV-13 QA_STAMP & Clean Pre-Exit Shutdown (REV-14)
+- **QA_STAMP**: `[REV-13] | PASS | PDF is explicitly scoped out, day-6 sanitization is clean, REV/PID/port state is consistent, and the pending Git sync remains an explicit open blocker.`
+- **Process & Port Cleanup Verified**:
+  - Burp Suite Community Edition (`v2026.3.3`, `PIDs 6684, 17200`) and its background daemon task were cleanly stopped.
+  - `netstat -ano` confirms zero `LISTENING` sockets on both `127.0.0.1:3000` (Juice Shop `PID 1912`, stopped) and `127.0.0.1:8080` (Burp Proxy, stopped).
+  - Zero Day 6 background tasks remain running; committed Day 6 repo artifacts remain intact.
+- **Uncommitted Local Change Note**:
+  - Updating `CONTEXT_LOG.md` to `REV-14` leaves an uncommitted local modification on disk (`M CONTEXT_LOG.md` covering `REV-10..REV-14`). A final `git add CONTEXT_LOG.md`, `git commit`, and `git push` to `<NEW_DAY6_REPO>` is required before closing Antigravity so `git status` is clean and `origin/main` matches `HEAD`.
+
+### REV-14 QA_STAMP & Burp Chromium Browser Cleanup (REV-15)
+- **QA_STAMP**: `[REV-14] | PASS | Day 6 lab processes and ports are cleanly closed, sanitization is clean, REV state is incremented, and the pending Git sync remains explicitly tracked.`
+- **Lab Browser Cleanup**:
+  - Identified remaining Burp pre-wired Chromium processes (`BurpSuiteCommunity\burpbrowser`, `--proxy-server=localhost:8080`, PIDs `14660, 16244, 16276, 8956, 8904, 16044, 16784, 14392, 17524`) and cleanly terminated them without touching unrelated browser windows.
+  - Verified `REMAINING_BURP_BROWSER_PIDS: NONE (all closed)` and `PORTS_3000_8080_LISTENING: NONE (both closed)`.
+- **Pending Git Sync**:
+  - `CONTEXT_LOG.md` (`REV-10..REV-15`) has uncommitted local edits (`M CONTEXT_LOG.md`) and remains explicitly tracked as an open blocker until `git add CONTEXT_LOG.md`, `git commit`, and `git push` to `<NEW_DAY6_REPO>` are executed and verified (`git status` clean, `origin/main` matching `HEAD`).
 
 ---
 
