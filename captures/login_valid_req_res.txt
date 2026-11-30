@@ -1,0 +1,27 @@
+=== REQUEST ===
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Length: 56
+Content-Type: application/json
+Origin: http://127.0.0.1:3000
+Referer: http://127.0.0.1:3000/
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Cookie: language=en; welcomebanner_status=dismiss; cookieconsent_status=dismiss
+
+{"email":"labuser@juice.local","password":"<LAB_VALID_PASSWORD>"}
+
+=== RESPONSE ===
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: application/json; charset=utf-8
+Content-Length: 798
+ETag: W/"31e-uy8o4ga8Xmf8Utdz+rZEuUzEfv4"
+Date: Mon, 30 Nov 2026 15:45:52 GMT
+
+{"authentication":{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.<LAB_JWT_PAYLOAD_REDACTED>.<LAB_JWT_SIG_REDACTED>","bid":6,"umail":"labuser@juice.local"}}

@@ -1,0 +1,26 @@
+=== REQUEST (REPEATER REPLAY) ===
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Length: 58
+Content-Type: application/json
+Origin: http://127.0.0.1:3000
+Referer: http://127.0.0.1:3000/
+
+{"email":"labuser@juice.local","password":"<LAB_INVALID_PASSWORD>"}
+
+=== RESPONSE ===
+HTTP/1.1 401 Unauthorized
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Content-Type: text/html; charset=utf-8
+Content-Length: 26
+ETag: W/"1a-ARJvVK+smzAF3QQve2mDSG+3Eus"
+Vary: Accept-Encoding
+Date: Mon, 30 Nov 2026 16:33:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+Invalid email or password.
