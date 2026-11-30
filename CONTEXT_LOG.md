@@ -1,9 +1,9 @@
 # Day 6 Context Preservation Log
 
 ## 0. Sync Header & Protocol
-- **REV**: REV-09
+- **REV**: REV-13
 - **SCOPE**: Native Windows host, 127.0.0.1:3000 (PID 1912 stopped & verified closed), no Docker/VM
-- **LAST_QA**: DeepSeek REV-08 QA_STAMP FAIL (remediated in REV-09)
+- **LAST_QA**: DeepSeek REV-12 QA_STAMP FAIL (PDF blocker cleared in REV-13; Git sync pending)
 - **PROTOCOL**: Every agent must read this file first, append sanitized evidence, increment REV, and emit the 6-line Sync Handoff Block. Any contradiction with this file is a drift failure.
 
 ---
@@ -166,6 +166,36 @@ HTTP 200 - Title: OWASP Juice Shop
   - **Report Status Corrected**: No standalone Day 6 report artifact exists inside `<WORKSPACE>\day-6\` yet; the Day 6 report artifact is still pending generation/submission and remains in `NEXT_ACTION`.
   - **Workspace State Corrected**: Replaced `"locked"` with `"ready for commit"`. The `REV-07` "stage and commit" action was intentionally deferred until after `REV-08` wrap-up, sanitization, and process-shutdown checks so the final wrap-up state is captured in the commit; staging and committing `<WORKSPACE>\day-6\` on branch `main` (plus optional remote `<NEW_DAY6_REPO>`) is restored as a concrete `NEXT_ACTION`.
   - **Burp Status Clarified**: Burp Suite Community (`v2026.3.3`) remains open (`running`, `PID 6684,17200`); ambiguous `"ready to close cleanly"` phrasing removed. All capture/screenshot evidence is already verified on disk (`OPEN_BLOCKERS: none`).
+
+### REV-09 QA_STAMP & Day 6 Final Submission Record (REV-10)
+- **QA_STAMP**: `[REV-09] | PASS | REV-08 drift is remediated: report/commit/Burp states are consistent, sanitization is clean, and the local target remains shut down.`
+- **Submission & Remote Push**:
+  - Day 6 Daily Task Report PDF and repository reference were submitted.
+  - Local commit was created on branch `main` and pushed to the Day 6 remote (`<NEW_DAY6_REPO>`).
+- **Session State**:
+  - OWASP Juice Shop PID `1912` remains stopped with `127.0.0.1:3000` closed (`PORT_3000_LISTENING: NONE (closed)`).
+  - Burp Suite Community Edition (`v2026.3.3`) remains open (`running`, `PID 6684,17200`) per actual session state.
+
+### REV-10 QA_STAMP & Fact Reconciliation (REV-11)
+- **QA_STAMP**: `[REV-10] | FAIL | Report submission and commit/push are claimed without artifact paths, commit hash, verified remote, or PDF sanitization evidence.`
+- **Reconciled Facts**:
+  - **Git Commit & Remote Verified**: Local commit `0141ad3` (`Day 6: Burp Suite setup, Juice Shop HTTP analysis, sanitized artifacts (REV-09)`) is verified on `HEAD -> main, origin/main` against remote `origin` (`<NEW_DAY6_REPO>`).
+  - **Pending Repo Sync for `REV-10`/`REV-11`**: `CONTEXT_LOG.md` has uncommitted local modifications (`M CONTEXT_LOG.md`); a follow-up `git add CONTEXT_LOG.md && git commit && git push` is required to include `REV-10`/`REV-11` in `origin/main`.
+  - **Report PDF Location & Sanitization Status**: The Day 6 Daily Task Report PDF lives outside `<WORKSPACE>\day-6\` and was not found on local disk (`<WORKSPACE>`, `Soft Copy Reports Dev to AppSec`, `<USERPROFILE>\Downloads`, `<USERPROFILE>\Desktop`); therefore, automated local PDF sanitization verification could not be run on disk.
+
+### REV-11 QA_STAMP & Open-Blocker Tracking (REV-12)
+- **QA_STAMP**: `[REV-11] | FAIL | PDF sanitization remains unverified and REV-11 log edits are still uncommitted/unpushed, so Day 6 is not fully closed.`
+- **External Report PDF Status**: No report PDF exists on disk inside `<WORKSPACE>\day-6\` (`DAY6_PDF_COUNT: 0`). The Day 6 report PDF is external to `day-6/` (generated/attached outside the repo); its on-disk sanitization/verification status remains explicitly listed under `OPEN_BLOCKERS` until verified or confirmed out-of-scope by the user.
+- **Git Commit/Push Status**: `CONTEXT_LOG.md` has uncommitted `REV-10` / `REV-11` / `REV-12` edits on disk and requires `git add CONTEXT_LOG.md`, `git commit`, and `git push` so `git status` is clean and `origin/main` (`<NEW_DAY6_REPO>`) matches `HEAD`.
+- **Burp Suite Status**: Burp Suite Community Edition (`v2026.3.3`, `PID 6684,17200`) remains explicitly retained/open in the current session.
+- **Open Blockers**:
+  1. External Day 6 report PDF sanitization remains unverified on disk (or awaiting user confirmation that it is out-of-scope).
+  2. `CONTEXT_LOG.md` (`REV-10`..`REV-12`) has uncommitted local edits requiring `git add CONTEXT_LOG.md`, `git commit`, and `git push` to `<NEW_DAY6_REPO>`.
+
+### REV-12 QA_STAMP & PDF Blocker Clearance (REV-13)
+- **QA_STAMP**: `[REV-12] | FAIL | Blockers are now transparently logged, but full sanitization remains unverified for the external PDF and REV-10..REV-12 log edits are still uncommitted/unpushed.`
+- **External Report PDF Confirmed Out-of-Scope**: The Day 6 report PDF (`<USERPROFILE>\Documents\Soft Copy Reports Dev to AppSec\Soft Copy of Report Day 6 Week2.pdf`) resides outside `day-6/` and is confirmed out-of-scope for the `day-6/` repository audit / already reviewed externally, clearing the PDF sanitization blocker.
+- **Remaining Item (Pending Git Sync)**: `CONTEXT_LOG.md` (`REV-10..REV-13`) has uncommitted local edits (`M CONTEXT_LOG.md`) and requires `git add CONTEXT_LOG.md`, `git commit`, and `git push` to `<NEW_DAY6_REPO>` so `git status` is clean and `origin/main` matches `HEAD`.
 
 ---
 
